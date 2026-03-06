@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Powernet Market Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>Powernet Market Intelligence</h1>
+            <p class="subtitle">실시간 원자재 및 환율 시황 대시보드 <span
+                    style="color:#10b981; font-weight:600; font-size:0.9rem; margin-left:10px;">● Live API & Web Scraper
+                    Active</span></p>
+            <div class="time-display" id="currentTime"></div>
+        </header>
+
+        <main>
+            <!-- Top KPIs -->
+            <section class="kpi-grid">
+                <div class="card kpi-card">
+                    <h3>USD/KRW 환율</h3>
+                    <div class="value" id="kpi-exchange">불러오는 중...</div>
+                </div>
+                <div class="card kpi-card">
+                    <h3>Copper (LME)</h3>
+                    <div class="value" id="kpi-copper">불러오는 중...</div>
+                    <div class="unit">USD/mt</div>
+                </div>
+                <div class="card kpi-card">
+                    <h3>Aluminium (LME)</h3>
+                    <div class="value" id="kpi-aluminum">불러오는 중...</div>
+                    <div class="unit">USD/mt</div>
+                </div>
+                <div class="card kpi-card">
+                    <h3>WTI 유가</h3>
+                    <div class="value" id="kpi-wti">불러오는 중...</div>
+                    <div class="unit">USD/bbl</div>
+                </div>
+            </section>
+
+            <div class="content-grid">
+                <!-- Chart Area -->
+                <section class="card chart-section">
+                    <h2>원자재 및 환율 종합 추이 (최근 3개월)</h2>
+                    <div class="chart-container" style="height: 250px; margin-bottom: 2rem;">
+                        <canvas id="trendChartOverall"></canvas>
+                    </div>
+
+                    <h2 style="margin-top: 2rem; font-size: 1.1rem; color: var(--text-muted);">개별 지표 상세 추이</h2>
+                    <div class="chart-container-split"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="trendChartExchange"></canvas>
+                        </div>
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="trendChartCombinedMat"></canvas>
+                        </div>
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="trendChartCopper"></canvas>
+                        </div>
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="trendChartAluminum"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Analysis & News -->
+                <aside class="sidebar">
+                    <section class="card ai-insight">
+                        <div class="insight-header">
+                            <span class="icon">✨</span>
+                            <h2>AI Insight: 심층 분석</h2>
+                        </div>
+                        <div class="insight-text">
+                            <p><strong>[종합 진단]</strong><br />
+                                현재 구리 가격 상승세가 지속되고 있어 하반기 조달 단가 협의 시 선제적 물량 확보가 필요합니다. 지정학적 리스크 심화로 홍해 및 수에즈 운하를 통과하는 주요
+                                해상 물류 루트 불확실성이 커지고 있습니다.</p>
+                            <ul>
+                                <li><strong>원가 영향:</strong> 환율(USD/KRW) 변동성이 커짐에 따라, A사 모델에 들어가는 전력반도체(GaN) 및 방열판 수입 원가가
+                                    **약 3.5% 상승**할 것으로 추정됩니다.</li>
+                                <li><strong>물류 리스크:</strong> SCFI 운임 급등으로 유럽향 수출 물량의 물류비 증가가 예상됩니다. 납기 지연(리드타임 +15일)에
+                                    대비해 안전재고(Safety Stock)를 20% 상향 조정할 것을 권고합니다.</li>
+                                <li><strong>경쟁사 동향:</strong> 1분기 실적 발표 전, 주요 경쟁사들이 원가 인상분을 판가에 전가하려는 움직임이 포착되고 있습니다.
+                                    파워넷의 안정적인 조달 능력을 고객사(삼성전자 등)에 적극 어필할 타이밍입니다.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="card news-feed">
+                        <h2>📰 Market News <span style="font-size:0.8rem; color:var(--text-muted);">(AI Web
+                                Scraped)</span></h2>
+                        <ul class="news-list" id="news-list">
+                            <li><span class="news-keyword">로딩중</span> <span class="news-title">라이브 뉴스를 수집 시도
+                                    중입니다...</span></li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
